@@ -7,9 +7,8 @@ opponent within a time-limited match.
 📄 [Official Eurobot 2022 rules (EN)](https://www.coupederobotique.fr/wp-content/uploads/Eurobot2022_Rules-EN.pdf)
 
 | | |
-|---|---|
-| ![Robot on the playing field](images/robot-on-playing-field.jpg) | ![Robot, front view](images/robot-front-view.jpg) |
-| *The robot on the competition table, with the Lidar cover, the tower, the emergency stop and the starter plug.* | *Same robot from another angle: encoded drive wheel, rear caster and the club and Fablab Centrale Marseille badge.* |
+|:---:|:---|
+| <img src="images/robot-front-view.jpg" alt="Robot, front view" width="240"><br><sub>The robot on the competition table.</sub> | **At a glance**<br><br>• Autonomous robot built by first-year students<br>• Task: collect the relic, place it in a receptacle, avoid the opponent<br>• My focus: Lidar cover, concept work and Arduino (C++) code<br>• Sensing: Lidar and wheel encoders<br>• Tower: beacon support at the height required by the rules |
 
 ## Challenge
 
@@ -39,14 +38,13 @@ wiring and the sensor integration.
 
 ## Robot overview
 
-![Inside the robot](images/robot-internals.jpg)
-*Inside the robot: Arduino board, wiring, a wheel with its encoder, the rear caster and the Lidar under its 3D-printed cover.*
-
-![Top of the robot](images/robot-top-view.jpg)
-*Top of the robot at an earlier stage, before the emergency stop button was fitted: Lidar cover and the yellow removable plug that starts the robot when pulled out, as the rules require a pull-to-start device.*
+| | |
+|:---:|:---:|
+| <img src="images/robot-internals.jpg" alt="Inside the robot" width="200"><br><sub>Inside the robot: Arduino board, wiring, a wheel with its encoder, the rear caster and the Lidar under its 3D-printed cover.</sub> | <img src="images/robot-top-view.jpg" alt="Top of the robot" width="300"><br><sub>Top of the robot at an earlier stage, before the emergency stop button was fitted: Lidar cover and the yellow removable plug that starts the robot when pulled out, as the rules require a pull-to-start device.</sub> |
 
 The final robot carries the red emergency stop button on top, as the rules require (visible in the
-first photos). It is also fitted with a rear caster wheel for stability.
+photo at the top of this page). It is also fitted with a rear caster wheel for stability, and shows the
+Centrale Marseille, Fablab Marseille and robotics club badge on its tower.
 
 ## Lidar cover and tower
 
@@ -55,20 +53,17 @@ height requirements of the rules. When the team discovered this, we designed a *
 that holds the Lidar and leaves **windows** in its walls, so the sensor can still detect the
 opposing robot and the game elements.
 
-![Lidar cover in SolidWorks](images/lidar-cover-cad.jpg)
-*SolidWorks model of the Lidar cover. The windows keep the Lidar's field of view open.*
-
-![Early prototype of the Lidar cover](images/lidar-cover-prototype-slicer.jpg)
-*Early prototype of the cover in the slicer, before the fixing tabs were added.*
+| | |
+|:---:|:---:|
+| <img src="images/lidar-cover-cad.jpg" alt="Lidar cover in SolidWorks" width="340"><br><sub>SolidWorks model of the Lidar cover. The windows keep the Lidar's field of view open.</sub> | <img src="images/lidar-cover-prototype-slicer.jpg" alt="Early prototype of the Lidar cover" width="340"><br><sub>Early prototype of the cover in the slicer, before the fixing tabs were added.</sub> |
 
 A **tower** was added on top of the cover to reach the minimum height: it is the robot's **beacon
 support**. The rules require a flat top surface 430 mm above the playing area, so that the opposing
 team can fix its beacon there, and the top of our tower is covered with Velcro for that purpose.
 
 | | |
-|---|---|
-| ![Tower on SolidWorks](images/height-tube-cad.jpg) | ![Cover with tower](images/lidar-cover-and-tube.jpg) |
-| *First idea: a large tube modeled in SolidWorks.* | *Final assembly: the cover carries a PVC tube.* |
+|:---:|:---:|
+| <img src="images/height-tube-cad.jpg" alt="Tower in SolidWorks" width="300"><br><sub>First idea: a large tube modeled in SolidWorks.</sub> | <img src="images/lidar-cover-and-tube.jpg" alt="Cover with tower" width="180"><br><sub>Final assembly: the cover carries a PVC tube.</sub> |
 
 **Decision:** printing a tube of that size was too expensive. We dropped the printed version and used
 a standard PVC pipe instead, which was cheaper and just as stiff.
@@ -76,62 +71,17 @@ a standard PVC pipe instead, which was cheaper and just as stiff.
 ## Relic, gripper and receptacle
 
 ### Relic and gripper
-![Relic in the slicer](images/relic-slicer.jpg)
-*The relic in the slicer: a cube sized to fit the receptacle almost exactly, with a flat tab that the robot's pliers grab to pick it up.*
 
-![Gripper in the slicer](images/gripper-slicer.jpg)
-*The gripper arms in the slicer, before printing.*
+| | |
+|:---:|:---:|
+| <img src="images/relic-slicer.jpg" alt="Relic in the slicer" width="320"><br><sub>The relic in the slicer: a cube sized to fit the receptacle almost exactly, with a flat tab that the robot's pliers grab to pick it up.</sub> | <img src="images/gripper-slicer.jpg" alt="Gripper in the slicer" width="260"><br><sub>The gripper arms in the slicer, before printing.</sub> |
 
 ### Receptacle
 The receptacle receives the relic. When the relic is placed, it touches two metal contacts and closes
 a circuit that lights several LEDs. A switch opens the circuit, since the rules require every circuit
 to have an emergency switch.
 
-![Receptacle in SolidWorks](images/receptacle-cad.jpg)
-*SolidWorks model. The back plate at the top balances the receptacle, and the groove lets it slide
-onto the table so it cannot move and has a single possible position.*
-
 | | |
-|---|---|
-| ![Receptacle, top view](images/receptacle-top-view.jpg) | ![Receptacle, side view](images/receptacle-side-view.jpg) |
-| *Top view: two contacts, battery holder, wires, LEDs and the ON/OFF switch.* | *Side view: the two contacts that the relic closes.* |
-
-![Receptacle underside](images/receptacle-underside.jpg)
-*Underside: the groove for mounting on the table and the wing for stability.*
-
-## Motion and navigation
-
-- **Odometry:** wheel encoders estimate the robot's position from wheel rotation.
-- **Challenge, wheel slip:** the team had not anticipated that the robot would **slip sideways** on
-  the playing surface. Encoder readings then no longer matched the real motion, and the calculated
-  position drifted from the true one. I measured how much the wheels slipped and contributed to the
-  movement calculation to account for it.
-- **Obstacle avoidance:** Lidar data lets the robot detect and avoid the opponent, as the rules require.
-- **Software:** Arduino board programmed in **C++**.
-
-**Outcome:** the robot could move between the relic, the receptacle and the pedestal, complete its task
-cycle, and avoid the opposing robot.
-
-## Solutions explored
-
-**Localization with ArUco markers.** We studied locating the robot by reading the black-and-white
-ArUco markers placed on the playing area (one is visible on the table in the photos), to correct the
-drift caused by slip. We eventually gave up on this approach.
-
-## What I learned
-
-- A design constraint found late can force a redesign. Reading the rules early would have avoided
-  rework on the Lidar cover.
-- A theoretical model is not enough. Wheel slip showed that encoder-based odometry has to be
-  validated against measurements on the real surface.
-- Cost matters in engineering choices. We replaced a printed tube with a PVC pipe.
-- Studying a solution and choosing to drop it is also an engineering decision.
-
-## Tools and skills
-
-SolidWorks · 3D printing (slicing and print review) · Arduino · C++ · wheel encoders and odometry ·
-Lidar · electrical circuit design
-
-## Team
-
-Centrale Marseille first-year students, Eurobot 2022.
+|:---:|:---:|
+| <img src="images/receptacle-cad.jpg" alt="Receptacle in SolidWorks" width="170"><br><sub>SolidWorks model. The back plate at the top balances the receptacle, and the groove lets it slide onto the table so it cannot move and has a single possible position.</sub> | <img src="images/receptacle-underside.jpg" alt="Receptacle underside" width="190"><br><sub>Underside: the groove for mounting on the table and the wing for stability.</sub> |
+| <img src="images/receptacle-top-view.jpg" alt="Receptacle, top view" width="260"><br><sub>Top view: two contacts, battery holder, wires, LEDs and the ON/OFF switch.</sub> | <img src="images/receptacle-side-view.jpg" alt="Receptacle, side view" width="240"><br><sub>Side view: the two contacts that the relic
