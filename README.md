@@ -8,7 +8,7 @@ opponent within a time-limited match.
 
 | | |
 |:---:|:---|
-| <img src="images/robot-front-view.jpg" alt="Robot, front view" width="240"><br><sub>The robot on the competition table.</sub> | **At a glance**<br><br>• Autonomous robot built by first-year students<br>• Task: collect the relic, place it in a receptacle, avoid the opponent<br>• My focus: Lidar cover, concept work and Arduino (C++) code<br>• Sensing: Lidar and wheel encoders<br>• Tower: beacon support at the height required by the rules |
+| <img src="images/robot-front-view.jpg" alt="Robot, front view" width="240"><br><sub>The robot on the competition table.</sub> |<br><br>• Autonomous robot built by first-year students<br>• Task: collect the relic, place it in a receptacle, avoid the opponent<br>• My focus: Lidar cover, concept work and Arduino (C++) code<br>• Sensing: Lidar and wheel encoders<br>• Tower: beacon support at the height required by the rules |
 
 ## Challenge
 
