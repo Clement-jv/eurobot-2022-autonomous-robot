@@ -57,4 +57,63 @@ team can fix its beacon there, and the top of our tower is covered with Velcro f
 
 | | |
 |:---:|:---:|
-| <img src="images/height-tube-cad.jpg" alt="Tower in SolidWorks" width="300"><br><sub>First idea: a large tube modeled in SolidWorks.</sub> | <img src="images/lidar-cover-and-tube.jpg" alt="Cover with tower" width="180"><br><sub>Final assembly: the cover carries a PVC
+| <img src="images/height-tube-cad.jpg" alt="Tower in SolidWorks" width="300"><br><sub>First idea: a large tube modeled in SolidWorks.</sub> | <img src="images/lidar-cover-and-tube.jpg" alt="Cover with tower" width="180"><br><sub>Final assembly: the cover carries a PVC tube.</sub> |
+
+**Decision:** printing a tube of that size was too expensive. We dropped the printed version and used
+a standard PVC pipe instead, which was cheaper and just as stiff.
+
+## Relic, gripper and receptacle
+
+### Relic and gripper
+
+| | |
+|:---:|:---:|
+| <img src="images/relic-slicer.jpg" alt="Relic in the slicer" width="320"><br><sub>The relic in the slicer: a cube sized to fit the receptacle almost exactly, with a flat tab that the robot's pliers grab to pick it up.</sub> | <img src="images/gripper-slicer.jpg" alt="Gripper in the slicer" width="260"><br><sub>The gripper arms in the slicer, before printing.</sub> |
+
+### Receptacle (prototype)
+The receptacle shown in the photos is a **prototype**, built to test the relic and the electrical
+connection. When the relic is placed, it touches two metal contacts and closes a circuit that lights
+several LEDs. A switch opens the circuit, since the rules require every circuit
+to have an emergency switch.
+
+| | |
+|:---:|:---:|
+| <img src="images/receptacle-cad.jpg" alt="Receptacle in SolidWorks" width="170"><br><sub>SolidWorks model of the receptacle. The back plate at the top balances the receptacle, and the groove lets it slide onto the table so it cannot move and has a single possible position.</sub> | <img src="images/receptacle-underside.jpg" alt="Receptacle underside" width="190"><br><sub>Prototype underside: the groove for mounting on the table and the wing for stability.</sub> |
+| <img src="images/receptacle-top-view.jpg" alt="Receptacle, top view" width="260"><br><sub>Prototype, top view: two contacts, battery holder, wires, LEDs and the ON/OFF switch.</sub> | <img src="images/receptacle-side-view.jpg" alt="Receptacle, side view" width="240"><br><sub>Prototype, side view: the two contacts that the relic closes.</sub> |
+
+## Motion and navigation
+
+- **Odometry:** wheel encoders estimate the robot's position from wheel rotation.
+- **Challenge, wheel slip:** on the playing surface, the robot **slipped sideways**, which we had not
+  anticipated. Encoder readings no longer matched the real motion and the calculated position drifted
+  from the true one. I measured how much the wheels slipped and contributed to the movement
+  calculation to account for it.
+- **Obstacle avoidance:** Lidar data lets the robot detect and avoid the opponent, as the rules require.
+- **Software:** Arduino board programmed in **C++**.
+
+**Outcome:** the robot could move between the relic, the receptacle and the pedestal, complete its task
+cycle, and avoid the opposing robot.
+
+## Solutions explored
+
+**Localization with ArUco markers.** We studied locating the robot by reading the black-and-white
+ArUco markers placed on the playing area (one is visible on the table in the photo at the top of this
+page), to correct the drift caused by slip. We eventually gave up on this approach.
+
+## What I learned
+
+- Constraints from the rules, like the height requirement, shape the design of every part, including
+  where the sensors go.
+- A theoretical model is not enough. Wheel slip showed that encoder-based odometry has to be
+  validated against measurements on the real surface.
+- Cost matters in engineering choices. We replaced a printed tube with a PVC pipe.
+- Studying a solution and choosing to drop it is also an engineering decision.
+
+## Tools and skills
+
+SolidWorks · 3D printing (slicing and print review) · Arduino · C++ · wheel encoders and odometry ·
+Lidar · electrical circuit design
+
+## Team
+
+Centrale Marseille first-year students, Eurobot 2022.
