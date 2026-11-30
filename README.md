@@ -135,6 +135,3 @@ Lidar · electrical circuit design
 ## Team
 
 Centrale Marseille first-year students, Eurobot 2022.
-````
-
-Use the copy button on the code block, not a manual selection, so the line breaks and the image syntax come through intact.
