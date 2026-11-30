@@ -102,12 +102,9 @@ page), to correct the drift caused by slip. We eventually gave up on this approa
 
 ## What I learned
 
-- Constraints from the rules, like the height requirement, shape the design of every part, including
-  where the sensors go.
-- A theoretical model is not enough. Wheel slip showed that encoder-based odometry has to be
-  validated against measurements on the real surface.
-- Cost matters in engineering choices. We replaced a printed tube with a PVC pipe.
-- Studying a solution and choosing to drop it is also an engineering decision.
+- **Requirements drive the design.** The rules (height, beacon support, emergency stop, avoidance) fixed the constraints of every part, so they had to be translated into design inputs before any solution was chosen.
+- **Models guide, prototypes validate.** A theoretical model was enough for early design, but only prototypes and tests on the real surface exposed problems such as wheel slip.
+- **Early ideas get revised.** Our first idea, a printed tower, was replaced by a PVC tube. Being ready to change a choice is part of the engineering.
 
 ## Tools and skills
 
